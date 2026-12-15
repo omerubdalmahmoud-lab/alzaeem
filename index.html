@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الزعيم - برنامج صيانة الجوالات</title><meta name="theme-color" content="#0e1a2b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>window.ZCFG={apiKey:"AIzaSyDPnYqksZpq2bRggs2WlMEFhjqVgAJLFP4",authDomain:"afdal-wadk-vat.firebaseapp.com",projectId:"afdal-wadk-vat",storageBucket:"afdal-wadk-vat.firebasestorage.app",messagingSenderId:"1035728808743",appId:"1:1035728808743:web:47617d4bfeca67903e1702"};</script><script>// النسخة السحابية لبرنامج الزعيم: تسجيل دخول المحل ثم تحميل البيانات من Firestore وتشغيل البرنامج
 (function(){
 const FIREBASE_CONFIG = window.ZCFG;
-const APP_VER = "2026-12-15.1";
+const APP_VER = "2026-12-15.2";
 window.CLOUD = true;
 const $ = s => document.querySelector(s);
 const cln = o => JSON.parse(JSON.stringify(o));
@@ -117,6 +117,13 @@ function runApp(){
   const src = document.getElementById('appsrc').textContent;
   const s = document.createElement('script');
   s.textContent = src + '\n;window.SYNC_REF=SYNC;';
+  s.textContent += `
+;window.wa=function(j,txt){let p=String(j.phone).replace(/\\D/g,'').replace(/^00/,''),c=db.set.cc;if(p[0]=='0')p=c+p.slice(1);else if(!p.startsWith(c)&&p.length<=9)p=c+p;
+const mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent),m=db.set.wam||'app';
+if(mob)window.open('https://wa.me/'+p+'?text='+encodeURIComponent(txt),'_blank');
+else if(m=='web')window.open('https://web.whatsapp.com/send?phone='+p+'&text='+encodeURIComponent(txt),'zwa');
+else location.href='whatsapp://send?phone='+p+'&text='+encodeURIComponent(txt);};
+;(function(){const og=window.go;window.go=function(p,a){const r=og.apply(this,arguments);try{if(p=='set'){const el=[...document.querySelectorAll('#main p.sub')].find(x=>x.textContent.includes('النسخة السحابية'));if(el&&!document.getElementById('wam')){const m=db.set.wam||'app';el.insertAdjacentHTML('afterend','<h3>💬 واتساب على الكمبيوتر</h3><label>عند الضغط على زر واتساب من الكمبيوتر افتح</label><select id="wam"><option value="app"'+(m=='app'?' selected':'')+'>تطبيق واتساب المثبت على الكمبيوتر</option><option value="web"'+(m=='web'?' selected':'')+'>واتساب ويب في المتصفح</option></select><p class="sub">على الجوال يفتح تطبيق واتساب تلقائياً.</p>');document.getElementById('wam').onchange=e=>{db.set.wam=e.target.value;save();toast('✅ تم الحفظ')}}}}catch(e){}return r}})();`;
   document.body.appendChild(s);
 }
 
