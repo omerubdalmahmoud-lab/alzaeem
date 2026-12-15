@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الزعيم - برنامج صيانة الجوالات</title><meta name="theme-color" content="#0e1a2b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>window.ZCFG={apiKey:"AIzaSyDPnYqksZpq2bRggs2WlMEFhjqVgAJLFP4",authDomain:"afdal-wadk-vat.firebaseapp.com",projectId:"afdal-wadk-vat",storageBucket:"afdal-wadk-vat.firebasestorage.app",messagingSenderId:"1035728808743",appId:"1:1035728808743:web:47617d4bfeca67903e1702"};</script><script>// النسخة السحابية لبرنامج الزعيم: تسجيل دخول المحل ثم تحميل البيانات من Firestore وتشغيل البرنامج
 (function(){
 const FIREBASE_CONFIG = window.ZCFG;
-const APP_VER = "2026-12-15.2";
+const APP_VER = "2026-12-15.3";
 window.CLOUD = true;
 const $ = s => document.querySelector(s);
 const cln = o => JSON.parse(JSON.stringify(o));
@@ -124,6 +124,22 @@ if(mob)window.open('https://wa.me/'+p+'?text='+encodeURIComponent(txt),'_blank')
 else if(m=='web')window.open('https://web.whatsapp.com/send?phone='+p+'&text='+encodeURIComponent(txt),'zwa');
 else location.href='whatsapp://send?phone='+p+'&text='+encodeURIComponent(txt);};
 ;(function(){const og=window.go;window.go=function(p,a){const r=og.apply(this,arguments);try{if(p=='set'){const el=[...document.querySelectorAll('#main p.sub')].find(x=>x.textContent.includes('النسخة السحابية'));if(el&&!document.getElementById('wam')){const m=db.set.wam||'app';el.insertAdjacentHTML('afterend','<h3>💬 واتساب على الكمبيوتر</h3><label>عند الضغط على زر واتساب من الكمبيوتر افتح</label><select id="wam"><option value="app"'+(m=='app'?' selected':'')+'>تطبيق واتساب المثبت على الكمبيوتر</option><option value="web"'+(m=='web'?' selected':'')+'>واتساب ويب في المتصفح</option></select><p class="sub">على الجوال يفتح تطبيق واتساب تلقائياً.</p>');document.getElementById('wam').onchange=e=>{db.set.wam=e.target.value;save();toast('✅ تم الحفظ')}}}}catch(e){}return r}})();`;
+  s.textContent += `
+;window.zImport=function(f){if(!f)return;const r=new FileReader();r.onload=()=>{let src;try{src=JSON.parse(r.result)}catch(e){return alert('الملف غير صالح. اختر ملف zaeem-db.json أو ملف نسخة احتياطية من البرنامج القديم.')}
+if(!src||!Array.isArray(src.jobs))return alert('هذا الملف ليس من بيانات برنامج الزعيم.');
+const sig=j=>[j.name,j.phone,j.dateIn,j.type,j.fault,j.price].join('|');const have=new Set(db.jobs.map(sig));
+const nj=src.jobs.filter(j=>!have.has(sig(j)));const sh=new Set(db.sup.map(s=>s.name));const ns=(src.sup||[]).filter(s=>s&&s.name&&!sh.has(s.name));
+const eh=new Set(db.emp.map(e=>e.name));const ne=(src.emp||[]).filter(e=>e&&e.name&&!eh.has(e.name));const dup=src.jobs.length-nj.length;
+if(!nj.length&&!ns.length&&!ne.length)return alert('كل بيانات هذا الملف موجودة مسبقاً في النسخة السحابية، لا يوجد جديد.');
+if(!confirm('سيتم إضافة:\\n• '+nj.length+' جهاز/فاتورة\\n• '+ns.length+' مورد\\n• '+ne.length+' موظف'+(dup?'\\n\\n(تم تجاهل '+dup+' فاتورة مكررة موجودة مسبقاً)':'')+'\\n\\nالبيانات الحالية لن تُحذف. متابعة؟'))return;
+const ids=new Set(db.jobs.map(j=>+j.id));let nx=Math.max(+db.seq||1,...db.jobs.map(j=>(+j.id||0)+1),1);let ch=0;
+nj.forEach(j=>{const x=JSON.parse(JSON.stringify(j));if(ids.has(+x.id)){x.oldId=x.id;x.id=nx++;ch++}ids.add(+x.id);db.jobs.push(x)});
+db.seq=Math.max(nx,...db.jobs.map(j=>(+j.id||0)+1));ns.forEach(s=>db.sup.push(JSON.parse(JSON.stringify(s))));
+let ei=Math.max(0,...db.emp.map(e=>+e.id||0))+1;ne.forEach(e=>{const x=JSON.parse(JSON.stringify(e));x.id=ei++;db.emp.push(x)});
+db.jobs.sort((a,b)=>(+a.id)-(+b.id));try{normDb()}catch(e){}save();go('home');
+alert('✅ تم الاستيراد: '+nj.length+' فاتورة، '+ns.length+' مورد، '+ne.length+' موظف.'+(ch?'\\n\\nملاحظة: '+ch+' فاتورة كان رقمها مستخدماً، فأُعطيت أرقاماً جديدة (الرقم القديم محفوظ داخلها).':''))};r.readAsText(f)};
+;(function(){const og=window.go;window.go=function(p,a){const r=og.apply(this,arguments);try{if(p=='set'&&isAdmin()&&!document.getElementById('zimp')){const w=document.getElementById('wam');const at=w?w.nextElementSibling:[...document.querySelectorAll('#main p.sub')].find(x=>x.textContent.includes('النسخة السحابية'));if(at)at.insertAdjacentHTML('afterend','<h3>📥 استيراد بيانات البرنامج القديم</h3><p class="sub">من كل كمبيوتر عليه البرنامج القديم: اضغط الزر، وفي نافذة اختيار الملف اكتب في خانة اسم الملف:<br><b dir="ltr">%APPDATA%\\\\alzaeem\\\\zaeem-db.json</b><br>ثم اضغط فتح. تضاف الفواتير والموردون والموظفون الجدد فقط، ولا يُحذف شيء، والمكرر يُتجاهل.</p><input type="file" id="zimp" accept=".json,application/json" style="display:none"><button class="o" type="button" onclick="document.getElementById(\\'zimp\\').click()">📥 اختيار ملف البيانات القديم</button>');const fi=document.getElementById('zimp');if(fi)fi.onchange=e=>{zImport(e.target.files[0]);e.target.value=''}}}catch(e){}return r}})();
+`;
   document.body.appendChild(s);
 }
 
