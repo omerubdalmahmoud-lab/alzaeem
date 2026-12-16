@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الزعيم - برنامج صيانة الجوالات</title><meta name="theme-color" content="#0e1a2b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>window.ZBR={name:"هنا الزعيم",url:"https://omerubdalmahmoud-lab.github.io/honaalzaeem/",all:"https://omerubdalmahmoud-lab.github.io/branches/"};</script><script>window.ZCFG={apiKey:"AIzaSyDPnYqksZpq2bRggs2WlMEFhjqVgAJLFP4",authDomain:"afdal-wadk-vat.firebaseapp.com",projectId:"afdal-wadk-vat",storageBucket:"afdal-wadk-vat.firebasestorage.app",messagingSenderId:"1035728808743",appId:"1:1035728808743:web:47617d4bfeca67903e1702"};</script><script>// النسخة السحابية لبرنامج الزعيم: تسجيل دخول المحل ثم تحميل البيانات من Firestore وتشغيل البرنامج
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فون ون - برنامج صيانة الجوالات</title><meta name="theme-color" content="#0e1a2b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>window.ZREN={from:"الزعيم",to:"فون ون"};</script><script>window.ZBR={name:"هنا الزعيم",url:"https://omerubdalmahmoud-lab.github.io/honaalzaeem/",all:"https://omerubdalmahmoud-lab.github.io/branches/"};</script><script>window.ZCFG={apiKey:"AIzaSyDPnYqksZpq2bRggs2WlMEFhjqVgAJLFP4",authDomain:"afdal-wadk-vat.firebaseapp.com",projectId:"afdal-wadk-vat",storageBucket:"afdal-wadk-vat.firebasestorage.app",messagingSenderId:"1035728808743",appId:"1:1035728808743:web:47617d4bfeca67903e1702"};</script><script>// النسخة السحابية لبرنامج الزعيم: تسجيل دخول المحل ثم تحميل البيانات من Firestore وتشغيل البرنامج
 (function(){
 const FIREBASE_CONFIG = window.ZCFG;
-const APP_VER = "2026-12-17.2";
+const APP_VER = "2026-12-17.3";
 window.CLOUD = true;
 const $ = s => document.querySelector(s);
 const cln = o => JSON.parse(JSON.stringify(o));
@@ -19,7 +19,7 @@ function css(){ const st = document.createElement('style'); st.textContent = `
 
 function loginUI(msg){
   $('#nav').style.display = 'none';
-  $('#main').innerHTML = `<div id="cl"><h2 style="justify-content:center">الزعيم — دخول المحل</h2><p class="sub">سجّل دخول حساب المحل مرة واحدة على هذا الجهاز</p>
+  $('#main').innerHTML = `<div id="cl"><h2 style="justify-content:center">فون ون — دخول المحل</h2><p class="sub">سجّل دخول حساب المحل مرة واحدة على هذا الجهاز</p>
   <label>البريد الإلكتروني</label><input id="c1" type="email" autocomplete="username" dir="ltr">
   <label>كلمة السر</label><input id="c2" type="password" autocomplete="current-password" dir="ltr" onkeydown="if(event.key=='Enter')document.getElementById('c3').click()">
   <br><br><button id="c3" style="width:100%">دخول</button><div class="e" id="c4">${msg||''}</div></div>`;
@@ -32,7 +32,7 @@ function loginUI(msg){
     });
   };
 }
-function wait(t){ $('#nav').style.display = 'none'; $('#main').innerHTML = `<div id="cl"><h2 style="justify-content:center">الزعيم</h2><p>${t}</p></div>`; }
+function wait(t){ $('#nav').style.display = 'none'; $('#main').innerHTML = `<div id="cl"><h2 style="justify-content:center">فون ون</h2><p>${t}</p></div>`; }
 
 function status(){ const el = $('#cst'); if (!el) return; if (pend > 0) { el.style.display = 'block'; el.textContent = 'جاري الحفظ على الإنترنت...'; } else if (!navigator.onLine) { el.style.display = 'block'; el.textContent = 'بدون إنترنت — سيُحفظ عند عودة الاتصال'; } else el.style.display = 'none'; }
 
@@ -260,8 +260,8 @@ get:()=>{const r=x('GET','/api/db');return r.status==200?r.j:null},
 sync:(ch,init)=>{const r=x('POST','/api/sync',{ch,init});return r.status==200?r.j:null},
 write:()=>true,printers:()=>a('GET','/api/printers').catch(()=>[]),print:o=>a('POST','/api/print',o).then(r=>r.err||'').catch(e=>String(e)),pdf:()=>Promise.resolve({ok:false}),netinfo:()=>[]};})();
 const $=s=>document.querySelector(s);let db;try{db=JSON.parse(window.zdb?zdb.read():localStorage.getItem('zdb'))}catch(e){}
-db=db||{jobs:[],sup:[],seq:1,set:{shop:'الزعيم',cc:'966',days:30}};
-function normDb(){db.jobs=db.jobs||[];db.cash=db.cash||[];db.items=db.items||[];db.mov=db.mov||[];db.sup=db.sup||[];db.emp=db.emp||[];db.jobs.forEach(j=>{if(!Array.isArray(j.pays))j.pays=(+j.paid>0)?[{d:j.dateIn||'',a:+j.paid,m:'غير محدد',by:j.by||''}]:[]});db.set=Object.assign({shop:'الزعيم',cc:'966',days:30},db.set||{});db.seq=Math.max(+db.seq||1,...db.jobs.map(j=>(+j.id||0)+1),1)}
+db=db||{jobs:[],sup:[],seq:1,set:{shop:'فون ون',cc:'966',days:30}};
+function normDb(){db.jobs=db.jobs||[];db.cash=db.cash||[];db.items=db.items||[];db.mov=db.mov||[];db.sup=db.sup||[];db.emp=db.emp||[];db.jobs.forEach(j=>{if(!Array.isArray(j.pays))j.pays=(+j.paid>0)?[{d:j.dateIn||'',a:+j.paid,m:'غير محدد',by:j.by||''}]:[]});db.set=Object.assign({shop:'فون ون',cc:'966',days:30},db.set||{});db.seq=Math.max(+db.seq||1,...db.jobs.map(j=>(+j.id||0)+1),1)}
 normDb();
 let base=JSON.parse(JSON.stringify(db)),sver=Math.max(0,window.zdb&&zdb.ver?zdb.ver():0);
 const cln=o=>JSON.parse(JSON.stringify(o));
@@ -557,5 +557,7 @@ box.insertAdjacentHTML('beforeend','<div class="zbr" style="margin-top:14px;bord
 const og=showLogin;showLogin=function(){const r=og.apply(this,arguments);try{add()}catch(e){}return r};
 new MutationObserver(()=>{try{add()}catch(e){}}).observe(document.getElementById('main'),{childList:true});add();
 })();
+;/* ===== تغيير اسم المحل مرة واحدة ===== */
+(function(){const R=window.ZREN;if(!R)return;try{if(db.set&&db.set.shop===R.from){db.set.shop=R.to;save();if(document.querySelector('#main .lgbox'))showLogin()}}catch(e){}})();
 
 </script></body></html>
